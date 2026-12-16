@@ -1579,6 +1579,13 @@
     { id: 'pillar3', num: 'P3', name: '비즈니스' },
     { id: 'pillar4', num: 'P4', name: '꿀팁·공유' }
   ];
+  // 오늘의 필라 기준일: 2026-12-14 챌린지 Day 1 = P1, 이후 P2→P3→P4 순환
+  // (12-15 P2 · 12-16 P3 · 12-17 P4)
+  const PILLAR_ANCHOR_DAYS = Math.floor(Date.UTC(2026, 11, 14) / 86400000);
+  function pillarForDate(date) {
+    const days = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+    return PILLARS[(((days - PILLAR_ANCHOR_DAYS) % 4) + 4) % 4];
+  }
   const HOOK_CATS = ['general', 'nuskin', 'story', 'biz', 'tip', 'hook50', 'honest'];
   const FILTER_LABEL = {
     pillar1: 'Pillar 1 · 일상·브랜딩',
@@ -3501,7 +3508,7 @@
   let pillar2Sub = 'all';
   let query = '';
   // 첫 화면은 오늘의 필라 (실제 릴스만)
-  let activeCat = PILLARS[((Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000) % 4) + 4) % 4].id;
+  let activeCat = pillarForDate(new Date()).id;
 
   const state = { custom: [], star: {}, used: {}, note: {}, hidden: {}, selected: null, openScript: {}, openCard: {} };
 
@@ -4099,11 +4106,7 @@
     document.getElementById('tpl-box').classList.toggle('show');
   });
 
-  // 오늘의 필라: 날짜 기준으로 P1→P2→P3→P4 매일 하나씩 돌아감
-  function pillarForDate(date) {
-    const days = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-    return PILLARS[((days % 4) + 4) % 4];
-  }
+  // 오늘의 필라 + 앞으로 7일: 위 기준일(2026-12-14 = P1)부터 P1→P2→P3→P4 순환
   const todayPillar = pillarForDate(new Date());
   document.getElementById('today-title').textContent =
     '오늘은 Pillar ' + todayPillar.num.slice(1) + ' · ' + todayPillar.name;
@@ -4367,7 +4370,7 @@
       + '- 스크립트는 기본으로 숨겨두고, 「스크립트」를 눌러야 펼쳐지게 해주세요. 「스크립트 복사」와 「Muse랑 다시 얘기하기」 버튼도 넣어주세요\n'
       + '- 원본 영상은 카드 아래 버튼으로만 열리게 하고, 계정 이름·좋아요·댓글 숫자와 링크 주소는 화면과 복사 텍스트에 넣지 마세요\n'
       + '- 안내 문구는 이렇게 써주세요: 여러분, 새 릴스가 있으면 링크를 Muse한테 주면서 넣어달라고 해보세요. 스크립트까지 써서 여기에 넣어줄 거예요.\n'
-      + '- 상단에 Pillar 4개 진입 카드(이름·한 줄 설명·실제 릴스 개수), 날짜 기준으로 P1→P2→P3→P4 매일 돌아가는 오늘의 필라와 앞으로 7일 순서 표시, 오늘 릴스 랜덤선택(필라를 선택하면 그 필라 안에서 랜덤으로 하나 골라주기, 다시 뽑기 버튼 포함)\n'
+      + '- 상단에 Pillar 4개 진입 카드(이름·한 줄 설명·실제 릴스 개수), 2026-12-14를 P1로 잡고 날짜 기준으로 P1→P2→P3→P4 매일 돌아가는 오늘의 필라(12-15 P2 · 12-16 P3 · 12-17 P4)와 앞으로 7일 순서 표시, 오늘 릴스 랜덤선택(필라를 선택하면 그 필라 안에서 랜덤으로 하나 골라주기, 다시 뽑기 버튼 포함)\n'
       + '- 탭: P1 일상·브랜딩 / P2 뉴스킨 제품 / P3 비즈니스 / P4 꿀팁·공유 / 후킹 / 찜한 문구\n'
       + '- 릴스·후킹 목록은 스크롤 부담 줄이게 제목만 한 줄씩 쭉 나열하기(제목 아래 필라·카테고리 작은 글씨, 오른쪽에 보기 버튼). 제목을 누르면 그 카드 내용 전체가 펼쳐지고, 다시 누르면 접히게 하기. 필라·카테고리 필터는 그대로 유지하기. 오늘 릴스 랜덤선택으로 뽑힌 카드만 처음부터 펼쳐서 보여주기\n'
       + '- 키워드 검색(실제 릴스와 후킹 모두), 새 후킹 문구 추가(후킹 탭에서 카테고리 선택), 오늘 릴스 랜덤선택 버튼(선택한 필라 안에서 랜덤으로 하나), 스토리텔링 3단계 버튼 토글\n'
