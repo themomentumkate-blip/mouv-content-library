@@ -1327,6 +1327,65 @@
   @media (prefers-reduced-motion: reduce) {
     .title-chevron { transition: none; }
   }
+
+  /* ===== 프롬프트 카드 (제목 행 → 펼치면 전문) ===== */
+  .prompt-section {
+    margin: -14px 0 26px;
+    background: var(--surface);
+    border: 1px solid #f0e2df;
+    border-radius: 18px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(161,115,126,.05), 0 10px 28px rgba(161,115,126,.07);
+  }
+  .prompt-head {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; text-align: left; font-family: inherit;
+    background: transparent; border: none; color: var(--text);
+    padding: 18px 22px; min-height: 64px; cursor: pointer;
+    transition: background .18s ease;
+  }
+  .prompt-title {
+    flex: 1; min-width: 0;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .prompt-toggle {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 800; color: #7a565e;
+    background: var(--pink-soft); border: 1px solid #f0dde0;
+    border-radius: 999px; padding: 6px 11px; white-space: nowrap;
+  }
+  .prompt-chevron { display: inline-block; font-size: 13px; line-height: 1; transition: transform .2s ease; }
+  .prompt-section.open .prompt-head { background: var(--pink-soft); }
+  .prompt-section.open .prompt-toggle { background: var(--pink); border-color: var(--pink); color: var(--pink-text); }
+  .prompt-section.open .prompt-chevron { transform: rotate(180deg); }
+  .prompt-body { padding: 16px 22px 22px; border-top: 1px solid #f0e2df; }
+  .prompt-copy-btn {
+    width: 100%; border: 1px solid var(--pink); background: var(--pink);
+    color: var(--pink-text); font-size: 13px; font-weight: 800;
+    padding: 12px 14px; min-height: 46px; border-radius: 999px;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .prompt-text {
+    margin: 14px 0;
+    background: #ffffff; border: 1px solid #f0e2df; border-radius: 14px;
+    padding: 16px;
+    font-family: inherit; font-size: 13px; line-height: 1.75; color: var(--text);
+    white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word;
+  }
+  @media (hover: hover) {
+    .prompt-head:hover { background: var(--pink-soft); }
+    .prompt-copy-btn:hover { background: var(--pink-hover); }
+  }
+  @media (min-width: 740px) {
+    .prompt-head { padding: 20px 26px; }
+    .prompt-body { padding: 18px 26px 26px; }
+    .prompt-title { font-size: 19px; }
+    .prompt-text { font-size: 13.5px; padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .prompt-chevron { transition: none; } }
 </style>
 </head>
 <body>
@@ -1388,6 +1447,51 @@
         <div class="beginner-ex"><span class="beginner-ex-label">예시</span>표지 “3년 동안 잘못 쓰고 있었어요” · 캡션 “여러분은 어때요?”</div>
       </div></li>
     </ol>
+    </div>
+  </section>
+
+  <section class="prompt-section" aria-label="피클로 공유 영상 리메이크">
+    <button type="button" class="prompt-head" id="prompt-pickle-btn" aria-expanded="false" aria-controls="prompt-pickle-body">
+      <span class="prompt-title">피클로 공유 영상 리메이크</span>
+      <span class="prompt-toggle"><span class="prompt-toggle-label">펼치기</span><span class="prompt-chevron" aria-hidden="true">▾</span></span>
+    </button>
+    <div class="prompt-body" id="prompt-pickle-body" hidden>
+      <button type="button" class="prompt-copy-btn" data-prompt-copy="prompt-pickle-text">프롬프트 복사</button>
+      <pre class="prompt-text" id="prompt-pickle-text">앞에서 넘긴 영상과 자막 대본을 바탕으로, 아래 기준에 맞춰 릴스 편집을 진행해 주세요.
+
+1. 폰트 & 자막 디자인·위치 (가장 중요!)
+• 폰트: 눈누나 공식 배포처(GitHub)에서 상업적 이용 가능한 무료 폰트 Freesentation(프리젠테이션)을 받아 적용해 주세요.
+  - 오프닝 썸네일: Freesentation Bold, 핵심 키워드는 76px로 크게 강조
+  - 본문 자막: Freesentation Regular 36px (2줄일 때 줄 간격 36px로 쫀쫀하게, 그림자 없음)
+  - 상단 포인트 글씨: Freesentation Bold 42px, 오른쪽 이탤릭 기울기(약 13°) + 얇은 1px 외곽선
+• 자막 위치: 인스타 릴스 상단 UI에 가리지 않도록 화면 중상단 안전 위치에 배치하고, 포인트 글씨(2~5글자)는 자막 박스 바로 위 11px 간격으로 얹어 주세요.
+• 컬러 팔레트 (팬톤 톤):
+  - 자막 박스 배경: Transparent Yellow (#F5EFC6) · 각지고 타이트한 네모 박스
+  - 자막 글씨 및 포인트 글씨 외곽선: Java Brown (#231815)
+  - 오프닝 포인트 박스 & 밑줄·장식 포인트: Cerulean Blue (#A5BCD6)
+  (혹시 이번 영상에 다른 대표 색을 쓰고 싶으면 시작 전에 먼저 물어봐 주세요!)
+• 자막 분할: 한 화면에 긴 문장을 통째로 띄우지 말고 호흡에 맞춰 1~2줄씩 빠르게 교체해 주세요.
+
+2. TTS(AI 더빙) + 본인 목소리 믹스 & 오디오 세팅
+• ElevenLabs(elevenlabs.io) 계정이 연결되어 있지 않다면 먼저 확인해 주세요.
+• 현장음과 BGM은 모두 0으로 빼주세요. (인스타 업로드 시 직접 음원을 입힐 예정입니다.)
+• 기본 내레이션은 'Adam' 목소리 1.5배속으로 빠르게 붙이고, 컷 사이 무음 여백을 최소화해 템포를 살려 주세요.
+• 리얼함과 템포 전환을 살릴 핵심 포인트 2~3곳(감정·강조 대사)은 제 원본 영상 속 실제 목소리(1.0배속 자연 속도, 입모양 싱크 일치)를 그대로 섞고, AI 목소리와 음량 차이가 나지 않게 균형을 맞춰 주세요.
+
+3. 다채로운 효과음 & 찰떡 화면효과 세트 연결
+• 직접 합성한 기계음/전자음은 쓰지 말고, Myinstants(myinstants.com)나 Mixkit(mixkit.co)에서 실제 효과음을 받아와 장면당 1~2개만 정선해 주세요.
+• 아래처럼 상황별 효과음과 화면효과(자막·장식 팔레트에 맞춤)를 세트로 묶어 주세요:
+  - 오프닝 시작: 맑은 뾰로롱(Fairy magic sparkle) + 제목 팝인 + 반짝이(✨)
+  - 화면 전환: Air woosh / Arrow whoosh(휙!) + 부드러운 슬라이드·줌 전환
+  - 감탄·완성: anime_wow(와~) + 반짝임 + 결과물 팝인
+  - 충격·망함·반전: faaah 또는 Vine Boom(빵!) + 흑백/어두운 비네팅 + 불꽃(🔥)·흔들림
+  - 당황·의아함: huh_cat 또는 Sad Trombone + 물음표(❓) 띠용 등장
+  - 위기·긴장감: dun_dun_dun(두둥!) + 청회색 톤다운 + 비 오는 연출
+  - 꿀팁·이득·해결: cha_ching(차칭!) + 돈/코인(💸) 또는 성공 배지 팝인
+  - 포인트·정답 강조: Ding 또는 Correct answer tone + 형광펜 슥- 밑줄 애니메이션
+  - 귀여운 리액션·말풍선: Boing(띠용!) 또는 Hard pop click + 이모지·말풍선 탄성 팝인
+  - 대성공·엔딩: Tada + Applause + Yay kids + 폭죽(🎉)·박수(👏) 이모지</pre>
+      <button type="button" class="prompt-copy-btn" data-prompt-copy="prompt-pickle-text">프롬프트 복사</button>
     </div>
   </section>
 
@@ -4306,6 +4410,24 @@
         beginnerBtn.querySelector('.beginner-toggle-label').textContent = open ? '접기' : '펼치기';
       });
     }
+
+    const promptBtn = document.getElementById('prompt-pickle-btn');
+    if (promptBtn) {
+      promptBtn.addEventListener('click', () => {
+        const section = promptBtn.closest('.prompt-section');
+        const body = document.getElementById('prompt-pickle-body');
+        const open = section.classList.toggle('open');
+        body.hidden = !open;
+        promptBtn.setAttribute('aria-expanded', String(open));
+        promptBtn.querySelector('.prompt-toggle-label').textContent = open ? '접기' : '펼치기';
+      });
+    }
+    document.querySelectorAll('[data-prompt-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.promptCopy);
+        if (el) copyText(el.textContent, '프롬프트를 복사했어요! 그대로 붙여넣으면 돼요');
+      });
+    });
 
     const pList = document.getElementById('pattern-list');
     const allBtn = document.getElementById('pattern-all-btn');
